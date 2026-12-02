@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New Transfer Request · IP-2026-0412 · Amaha IPD</title>
+<style>
+:root{
+  --bg:#f4f5f6; --card:#fff; --border:#e2e6e9; --border-2:#ebeef0;
+  --text:#1f272e; --text-2:#505a62; --muted:#7c858d; --control:#f3f4f5; --control-hover:#ebedef;
+  --primary:#171717; --focus:#cfe5fb;
+  --blue:#0b6cc4; --blue-bg:#e8f2fd;
+  --green:#1f7a4c; --green-bg:#e5f5ec;
+  --orange:#b9530d; --orange-bg:#fff1e6;
+  --red:#c42c2c; --red-bg:#fdecec;
+  --yellow:#8a5a00; --yellow-bg:#fff6d9; --yellow-bd:#f2d98b;
+  --radius:8px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:Inter,"Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,"Helvetica Neue",Arial,sans-serif;font-size:13px;line-height:1.5;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:inherit}
+svg{display:block}
+
+/* ---------- navbar ---------- */
+.navbar{height:48px;background:#fff;border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 24px;gap:16px;position:sticky;top:0;z-index:20}
+.brand{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px;white-space:nowrap}
+.brand-mark{width:24px;height:24px;border-radius:6px;background:#1f3b5c;color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700;letter-spacing:-.5px}
+.brand small{font-weight:500;color:var(--muted);font-size:12px}
+.search{flex:1;max-width:420px;margin-left:auto;height:30px;background:var(--control);border-radius:6px;display:flex;align-items:center;gap:8px;padding:0 10px;color:var(--muted);font-size:12.5px}
+.search kbd{margin-left:auto;font-family:inherit;font-size:11px;color:var(--muted);border:1px solid var(--border);border-radius:4px;padding:0 5px;background:#fff}
+.nav-icons{display:flex;align-items:center;gap:14px;color:var(--text-2)}
+.bell{position:relative}
+.bell .dot{position:absolute;top:-2px;right:-3px;width:7px;height:7px;border-radius:50%;background:#e03636;border:1.5px solid #fff}
+.me{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.avatar{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:11.5px;font-weight:600;flex:none}
+.avatar.me-av{background:#e4e9f7;color:#2c3e8c}
+.me-name{font-size:12.5px;line-height:1.25}
+.me-name b{display:block;font-weight:600}
+.me-name span{color:var(--muted);font-size:11.5px}
+
+/* ---------- page head ---------- */
+.container{max-width:1280px;margin:0 auto;padding:0 24px}
+.page-head{padding:14px 0 12px;position:sticky;top:48px;z-index:15;background:var(--bg)}
+.crumbs{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:12.5px;margin-bottom:6px;flex-wrap:wrap}
+.crumbs a{text-decoration:none}
+.crumbs a:hover{color:var(--text)}
+.crumbs .sep{color:#c3c9ce}
+.title-row{display:flex;align-items:center;gap:12px}
+.title-row h1{font-size:20px;font-weight:600;margin:0;letter-spacing:-.2px;white-space:nowrap}
+.pill{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 9px;border-radius:999px;font-size:12px;font-weight:500;white-space:nowrap}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.pill.gray{background:#eceef0;color:#4b5560}
+.pill.orange{background:var(--orange-bg);color:var(--orange)}
+.pill.red{background:var(--red-bg);color:var(--red)}
+.pill.blue{background:var(--blue-bg);color:var(--blue)}
+.head-actions{margin-left:auto;display:flex;align-items:center;gap:10px}
+.send-reason{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px;white-space:nowrap}
+.btn{height:30px;padding:0 12px;border-radius:6px;border:1px solid transparent;background:var(--control);font-weight:500;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.btn:hover{background:var(--control-hover)}
+.btn.primary{background:var(--primary);color:#fff}
+.btn.primary:hover{background:#000}
+.btn.primary[disabled]{background:#c6cacd;color:#fff;cursor:not-allowed}
+.btn.ghost{background:#fff;border-color:var(--border)}
+.btn.danger-ghost{background:#fff;border-color:#f0c8c8;color:var(--red)}
+.btn.big{height:40px;padding:0 18px;font-size:14px;border-radius:8px}
+
+/* ---------- layout ---------- */
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 272px;gap:20px;padding-bottom:80px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius)}
+
+/* patient header */
+.patient{display:flex;gap:16px;padding:16px 20px;align-items:flex-start}
+.photo{width:64px;height:64px;border-radius:10px;background:linear-gradient(160deg,#d9e3ee,#bccbdb);display:grid;place-items:end center;overflow:hidden;flex:none;position:relative}
+.photo svg{width:56px;height:56px}
+.photo-tag{position:absolute;top:4px;left:4px;font-size:9.5px;background:rgba(255,255,255,.85);color:var(--text-2);border-radius:3px;padding:0 4px;line-height:15px}
+.p-main{flex:1;min-width:0}
+.p-name{font-size:17px;font-weight:600;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.p-ids{color:var(--text-2);margin-top:2px}
+.p-ids b{color:var(--text);font-weight:600}
+.p-ids .dot{color:#c3c9ce;margin:0 6px}
+.p-chips{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 9px;border-radius:6px;background:var(--control);font-size:12px;color:var(--text-2);white-space:nowrap}
+.chip b{color:var(--text);font-weight:600}
+.chip.legal{background:#eef1fb;color:#33407a}
+.chip.legal b{color:#1e2a66}
+.p-side{text-align:right;font-size:12px;color:var(--muted);white-space:nowrap}
+.p-side b{display:block;color:var(--text);font-size:13px;font-weight:600}
+
+.samename{display:flex;gap:10px;align-items:flex-start;margin:0 20px 16px;padding:10px 12px;border-radius:6px;background:var(--yellow-bg);border:1px solid var(--yellow-bd);color:#5c4100}
+.samename svg{flex:none;margin-top:1px;color:#b07d00}
+.samename b{font-weight:600}
+
+.same-strip{border-top:1px solid var(--border-2);padding:12px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--text-2)}
+.same-strip .lbl{font-weight:600;color:var(--text);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.same-strip .ok{display:inline-flex;align-items:center;gap:6px}
+.same-strip .ok svg{color:var(--green)}
+.same-strip .chg{margin-left:auto;display:inline-flex;align-items:center;gap:6px;color:var(--blue);font-weight:500}
+
+/* next card (after send) */
+.next{display:none;margin-top:16px;border-color:#b9d8f5;background:#f6fbff}
+.next.show{display:block}
+.next-head{padding:14px 20px 4px;display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px}
+.next ol{margin:6px 0 0;padding:0 20px 16px 20px;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.next li{background:#fff;border:1px solid #d6e6f5;border-radius:6px;padding:10px 12px;font-size:12.5px;color:var(--text-2)}
+.next li b{display:block;color:var(--text);font-size:13px;margin-bottom:2px}
+.next li .n{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--blue);color:#fff;font-size:11px;font-weight:600;margin-right:6px}
+.next li.done .n{background:var(--green)}
+
+/* form */
+.form{margin-top:16px}
+.section{padding:18px 20px 20px;border-top:1px solid var(--border-2)}
+.section:first-child{border-top:0}
+.sec-head{display:flex;align-items:baseline;gap:10px;margin-bottom:14px}
+.sec-head h3{margin:0;font-size:14px;font-weight:600}
+.sec-head .num{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#eceef0;font-size:11.5px;font-weight:600;color:var(--text-2);transform:translateY(-1px)}
+.sec-head .hint{color:var(--muted);font-size:12px}
+.sec-head .src{margin-left:auto}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 24px}
+.grid.three{grid-template-columns:1fr 1fr 1fr}
+.field label,.flabel{display:block;font-size:12px;color:var(--text-2);margin-bottom:5px}
+.req::after{content:" *";color:var(--red)}
+.control{height:30px;width:100%;border-radius:6px;background:var(--control);border:1px solid transparent;padding:0 10px;outline:none}
+.control:focus{background:#fff;border-color:#9ec6ef;box-shadow:0 0 0 2px var(--focus)}
+select.control{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%237c858d' fill='none' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;padding-right:28px}
+textarea.control{height:64px;padding:7px 10px;resize:vertical}
+.ro{min-height:30px;display:flex;align-items:center;font-weight:500}
+.ro .sub{color:var(--muted);font-weight:400;margin-left:6px}
+.help{font-size:12px;color:var(--muted);margin-top:5px}
+.locked .control,.locked .seg button,.locked .radio,.locked input[type=checkbox]{pointer-events:none}
+.locked .control{background:#fafafa;color:var(--text-2)}
+
+/* segmented */
+.seg{display:inline-flex;background:var(--control);border-radius:6px;padding:2px;gap:2px}
+.seg button{border:0;background:transparent;height:26px;padding:0 14px;border-radius:5px;cursor:pointer;font-weight:500;color:var(--text-2)}
+.seg button.on{background:#fff;color:var(--text);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+
+/* destination beds */
+.beds{display:flex;gap:16px;align-items:stretch}
+.bedpanel{flex:1;border:1px solid var(--border);border-radius:8px;padding:12px 14px}
+.bedpanel-head{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.bedpanel-head b{font-weight:600}
+.bedpanel-head .upd{margin-left:auto;color:var(--muted);font-size:11.5px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tile{border-radius:6px;padding:8px 10px;font-size:12px;border:1px solid var(--border);background:#f7f8f9;color:var(--muted)}
+.tile b{display:block;color:var(--text-2);font-size:12.5px;font-weight:600}
+.tile.free{background:var(--green-bg);border-color:#9fd5b6;color:var(--green)}
+.tile.free b{color:#145a37}
+.bed-note{flex:0 0 300px;border-radius:8px;padding:12px 14px;font-size:12.5px}
+.bed-note.okay{background:var(--green-bg);color:#155c39}
+.bed-note.full{background:var(--orange-bg);color:#7a3606}
+.bed-note b{display:block;font-size:13px;margin-bottom:3px}
+.bed-note ul{margin:6px 0 0;padding-left:16px}
+
+/* handover */
+.hand{border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.hrow{display:grid;grid-template-columns:200px 1fr auto;gap:12px;padding:9px 14px;border-top:1px solid var(--border-2);align-items:center}
+.hrow:first-child{border-top:0}
+.hrow .k{color:var(--text-2)}
+.hrow .v{font-weight:500}
+.hrow .v .sub{color:var(--muted);font-weight:400}
+.tag{font-size:11px;color:var(--muted);background:var(--control);border-radius:4px;padding:1px 6px;white-space:nowrap}
+.risk{display:inline-flex;align-items:center;gap:6px;color:var(--red);font-weight:600}
+.risk::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--red)}
+.nk{display:inline-flex;align-items:center;gap:6px;font-weight:600}
+.check{display:flex;gap:10px;align-items:flex-start;margin-top:14px;padding:12px 14px;border-radius:8px;border:1px solid var(--border);cursor:pointer;user-select:none}
+.check input{width:16px;height:16px;margin:1px 0 0;accent-color:#171717;flex:none;cursor:pointer}
+.check b{font-weight:600}
+.check .help{margin-top:2px}
+.check.ticked{border-color:#9fd5b6;background:#f5fbf7}
+
+/* legal */
+.radios{display:flex;flex-direction:column;gap:8px}
+.radio{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--border);border-radius:8px;cursor:pointer}
+.radio input{margin:2px 0 0;accent-color:#171717;flex:none}
+.radio.on{border-color:#9aa3ab;background:#fbfbfb}
+.radio b{font-weight:600}
+.radio .help{margin-top:1px}
+.legal-now{display:flex;gap:10px;margin:10px 0 2px;align-items:center;flex-wrap:wrap}
+.legal-now .control{width:110px}
+.legal-now .tl-lbl{color:var(--muted);font-size:12px;margin-left:4px}
+.mini-check{display:flex;align-items:center;gap:8px;height:30px;padding:0 10px;background:var(--control);border-radius:6px;cursor:pointer}
+.mini-check input{accent-color:#171717;margin:0}
+
+/* retro banner */
+.retro-banner{display:none;margin:0 20px 16px;padding:10px 12px;border-radius:6px;background:var(--blue-bg);border:1px solid #bcd9f6;color:#0a4f8f;gap:10px;align-items:flex-start}
+.retro-mode .retro-banner{display:flex}
+.retro-only{display:none}
+.retro-mode .retro-only{display:block}
+.retro-mode span.retro-only{display:inline}
+.section{scroll-margin-top:140px}
+.retro-mode .plan-only{display:none}
+.linkbtn{background:none;border:0;padding:0;color:var(--blue);cursor:pointer;font-weight:500;text-decoration:underline;text-underline-offset:2px}
+
+/* form footer */
+.form-foot{display:flex;align-items:center;gap:12px;padding:14px 20px;border-top:1px solid var(--border-2);background:#fafbfb;border-radius:0 0 8px 8px}
+.form-foot .send-reason{margin-left:auto}
+
+/* activity */
+.activity{margin-top:16px;padding:16px 20px}
+.activity h3{margin:0 0 12px;font-size:14px;font-weight:600}
+.comment-box{display:flex;gap:10px;align-items:flex-start}
+.comment-box .control{height:34px}
+.tl{list-style:none;margin:14px 0 0;padding:0 0 0 13px;border-left:1px solid var(--border)}
+.tl li{position:relative;padding:0 0 12px 14px;color:var(--text-2);font-size:12.5px}
+.tl li::before{content:"";position:absolute;left:-17px;top:5px;width:7px;height:7px;border-radius:50%;background:#c3c9ce;border:2px solid #fff}
+.tl li.new::before{background:var(--blue)}
+.tl li b{color:var(--text);font-weight:600}
+.tl .t{color:var(--muted);margin-left:6px}
+
+/* sidebar */
+.side{display:flex;flex-direction:column;gap:12px;align-self:start;position:sticky;top:126px}
+.side .card{padding:14px 16px}
+.side h4{margin:0 0 10px;font-size:12px;font-weight:600;color:var(--text-2);text-transform:uppercase;letter-spacing:.04em}
+.who{display:flex;align-items:center;gap:10px;padding:4px 0}
+.who .avatar{width:26px;height:26px;font-size:11px}
+.who div{line-height:1.3}
+.who small{display:block;color:var(--muted);font-size:11.5px}
+.side .row{display:flex;justify-content:space-between;padding:4px 0;font-size:12.5px;color:var(--text-2)}
+.side .row b{color:var(--text);font-weight:500}
+.attach{display:flex;align-items:center;gap:8px;font-size:12.5px;padding:4px 0;color:var(--text-2)}
+.attach svg{color:var(--muted)}
+.side .tl{margin-top:2px}
+.side .tl li{font-size:12px}
+
+/* modal */
+.scrim{position:fixed;inset:0;background:rgba(18,24,30,.45);display:none;align-items:center;justify-content:center;z-index:50}
+.scrim.show{display:flex}
+.modal{width:520px;max-width:calc(100% - 32px);background:#fff;border-radius:12px;box-shadow:0 20px 50px rgba(0,0,0,.25);overflow:hidden}
+.modal-head{padding:16px 20px;border-bottom:1px solid var(--border-2);display:flex;align-items:center}
+.modal-head h2{font-size:16px;margin:0;font-weight:600}
+.modal-head .x{margin-left:auto;background:none;border:0;cursor:pointer;color:var(--muted);padding:4px}
+.modal-body{padding:18px 20px}
+.confirm-card{display:flex;gap:16px;align-items:center;padding:14px;border:2px solid #1f272e;border-radius:10px}
+.confirm-card .photo{width:88px;height:88px}
+.confirm-card .photo svg{width:76px;height:76px}
+.cname{font-size:20px;font-weight:700;letter-spacing:-.2px}
+.cgrid{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin-top:6px;font-size:13px}
+.cgrid span{color:var(--muted)}
+.cgrid b{font-weight:600}
+.modal .samename{margin:14px 0 0}
+.modal-q{margin:16px 0 0;font-size:13.5px;color:var(--text-2)}
+.modal-foot{display:flex;gap:10px;padding:14px 20px 18px}
+.modal-foot .btn{flex:1;justify-content:center}
+
+/* wrong patient */
+.wrong{display:none;margin-top:12px;padding:10px 12px;border-radius:6px;background:var(--red-bg);color:#8a1f1f;font-size:12.5px}
+.wrong.show{display:block}
+
+/* toast */
+.toast{position:fixed;right:24px;bottom:56px;background:#1f272e;color:#fff;border-radius:8px;padding:12px 16px;display:flex;gap:10px;align-items:flex-start;box-shadow:0 10px 30px rgba(0,0,0,.2);transform:translateY(20px);opacity:0;transition:.25s;z-index:60;max-width:380px;font-size:13px}
+.toast.show{transform:none;opacity:1}
+.toast svg{color:#7fd7a5;flex:none;margin-top:1px}
+.toast small{display:block;color:#b8c0c7;font-size:12px;margin-top:2px}
+
+/* prototype controls */
+.proto{position:fixed;left:0;right:0;bottom:0;height:40px;z-index:40;background:#2b2f36;color:#e8eaed;font-size:12px;display:flex;align-items:center;gap:22px;padding:0 24px;box-shadow:0 -4px 16px rgba(0,0,0,.12)}
+.proto .ph{display:flex;align-items:center;gap:8px;font-weight:600;color:#fff;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.proto .ph span{font-weight:400;text-transform:none;letter-spacing:0;color:#9aa3ab;font-size:12px}
+.proto label{display:flex;align-items:center;gap:8px;cursor:pointer}
+body{padding-bottom:40px}
+.sw{position:relative;width:30px;height:17px;flex:none}
+.sw input{opacity:0;width:0;height:0;position:absolute}
+.sw i{position:absolute;inset:0;background:#545b64;border-radius:9px;transition:.15s}
+.sw i::after{content:"";position:absolute;left:2px;top:2px;width:13px;height:13px;border-radius:50%;background:#fff;transition:.15s}
+.sw input:checked+i{background:#4c9be8}
+.sw input:checked+i::after{transform:translateX(13px)}
+.proto button{margin-left:auto;padding:0 12px;height:26px;border-radius:6px;border:1px solid #545b64;background:transparent;color:#e8eaed;cursor:pointer;font-size:12px}
+.proto button:hover{background:#3a4048}
+
+/* intro */
+.intro{position:fixed;inset:0;z-index:80;background:rgba(18,24,30,.55);backdrop-filter:blur(2px);display:flex;align-items:center;justify-content:center}
+.intro.hide{display:none}
+.intro-card{width:600px;max-width:calc(100% - 32px);background:#fff;border-radius:14px;padding:30px 32px 28px;box-shadow:0 24px 60px rgba(0,0,0,.3)}
+.intro-eyebrow{font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.intro-card h2{font-size:22px;margin:6px 0 12px;letter-spacing:-.3px;line-height:1.25}
+.intro-card p{font-size:14px;line-height:1.6;color:var(--text-2);margin:0 0 12px}
+.intro-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0 22px}
+.intro-facts div{background:var(--bg);border-radius:8px;padding:10px 12px;font-size:12.5px;color:var(--text-2)}
+.intro-facts b{display:block;color:var(--text);font-size:13px;margin-bottom:2px}
+.intro-foot{display:flex;align-items:center;gap:12px}
+.intro-foot small{color:var(--muted);font-size:12px}
+
+@media (max-width:1360px){
+  .layout{grid-template-columns:minmax(0,1fr) 248px}
+  .bed-note{flex-basis:260px}
+  .hrow{grid-template-columns:170px 1fr auto}
+  .same-strip .chg{margin-left:0}
+}
+
+/* ===== v2 additions ===== */
+:focus{outline:none}
+:focus-visible{outline:2px solid #2f7fd8;outline-offset:2px;border-radius:4px}
+.btn:focus-visible,.seg button:focus-visible{outline-offset:1px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* read-only order values */
+.rofield{min-height:30px;display:flex;align-items:center;gap:8px;padding:0 10px;border-radius:6px;background:#f8f9fa;border:1px dashed #dde1e4;font-weight:500}
+.rofield .sub{color:var(--muted);font-weight:400}
+.badge-urgent{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 9px;border-radius:999px;background:var(--orange-bg);color:var(--orange);font-size:12px;font-weight:600}
+.badge-urgent::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.order-note{display:flex;align-items:center;gap:6px;margin-top:12px;font-size:12px;color:var(--muted)}
+.order-note svg{color:#9aa3ab}
+
+/* send reasons */
+.send-reason b{color:var(--text-2);font-weight:600}
+.send-reason.ready{color:var(--green)}
+
+/* stopped banner (wrong patient) */
+.stopped{display:none;margin:0 0 16px;padding:12px 14px;border-radius:8px;background:var(--red-bg);border:1px solid #f2b8b8;color:#7d1a1a;gap:12px;align-items:flex-start}
+.stopped.show{display:flex}
+.stopped svg{flex:none;color:var(--red);margin-top:1px}
+.stopped b{font-weight:600}
+.stopped .btn{margin-left:auto;flex:none;background:#fff;border-color:#f0c8c8;color:#8a1f1f}
+
+/* status stepper */
+.stepper{display:none;margin-top:12px;background:#fff;border:1px solid var(--border);border-radius:8px;padding:10px 14px;gap:0;align-items:center;overflow-x:auto}
+.stepper.show{display:flex}
+.step{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);white-space:nowrap}
+.step .d{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:600;background:#eceef0;color:#6b747c;flex:none}
+.step.done{color:var(--text-2)}
+.step.done .d{background:var(--green);color:#fff}
+.step.now{color:var(--text);font-weight:600}
+.step.now .d{background:#fff;border:2px solid var(--orange);color:var(--orange)}
+.step.now .d::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--orange);animation:pulse 1.4s infinite}
+.step.now .d span{display:none}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+.step-line{flex:1;min-width:24px;height:2px;background:#e2e6e9;margin:0 10px}
+.step-line.done{background:var(--green)}
+.stepper .when{margin-left:16px;font-size:11.5px;color:var(--muted);white-space:nowrap}
+
+/* withdraw prompt */
+.withdraw{display:none;margin-top:12px;background:#fff;border:1px solid #f0c8c8;border-radius:8px;padding:12px 14px;gap:12px;align-items:flex-end;flex-wrap:wrap}
+.withdraw.show{display:flex}
+.withdraw .field{flex:1;min-width:220px}
+.btn.danger{background:var(--red);color:#fff}
+.btn.danger:hover{background:#a92424}
+.btn.danger[disabled]{background:#e8b5b5;cursor:not-allowed}
+
+/* locked form */
+.locked .section{background:#fcfcfd}
+.lock-note{display:none;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+.locked .lock-note{display:inline-flex}
+.locked .chips-sugg,.locked #retroLinkWrap{display:none}
+.locked .seg button:not(.on){opacity:.45}
+.locked .mini-check,.locked .radio:not(.on){opacity:.6}
+
+/* legal */
+.legal-now .control:disabled{opacity:.55}
+.legal-state{font-size:12px;margin-top:8px;color:var(--muted)}
+.legal-state.warn{color:var(--orange)}
+
+/* escort suggestions */
+.chips-sugg{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.chips-sugg button{height:26px;padding:0 10px;border-radius:999px;border:1px dashed #b8c0c7;background:#fff;color:var(--text-2);font-size:12px;cursor:pointer}
+.chips-sugg button:hover{border-style:solid;border-color:#7c858d;color:var(--text)}
+.chips-sugg button.on{border:1px solid #171717;background:#171717;color:#fff}
+.field-err{font-size:12px;color:var(--orange);margin-top:5px;display:none}
+.need .field-err{display:block}
+.need .control{border-color:#f0c9a8;background:#fffaf5}
+
+/* bed question */
+.bedq .seg{flex-wrap:wrap}
+.bed-out{margin-top:8px;display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--text-2)}
+.bed-out .k{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:999px;font-weight:600;font-size:12px}
+.bed-out .k.hold{background:var(--blue-bg);color:var(--blue)}
+.bed-out .k.rel{background:#eceef0;color:#4b5560}
+
+/* PICU full note list */
+.bed-note.full ul{margin-top:4px}
+.bed-note.full li{margin:2px 0}
+.pill.orange.solid{background:#fde3cc}
+
+/* confirm modal additions */
+.uhid-big{font-family:"SF Mono",ui-monospace,Menlo,Consolas,monospace;font-size:22px;font-weight:700;letter-spacing:.06em;color:var(--text)}
+.uhid-big span{color:var(--muted);font-weight:500;font-size:13px;letter-spacing:0;font-family:Inter,"Segoe UI",sans-serif;margin-right:8px}
+#yesBtn{position:relative;overflow:hidden}
+#yesBtn .fill{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(255,255,255,.18)}
+#yesBtn[disabled]{background:#5d6369;color:#e9ebed;cursor:wait}
+#yesBtn.counting .fill{animation:fill 1.5s linear forwards}
+@keyframes fill{to{width:100%}}
+.modal-retro{display:none;margin-top:12px;padding:10px 12px;border-radius:6px;background:var(--blue-bg);color:#0a4f8f;font-size:12.5px}
+.retro-mode .modal-retro{display:block}
+
+/* prototype controls (compact) */
+.proto{height:36px;gap:18px;padding:0 20px}
+body{padding-bottom:0}
+#screenWrap{padding-bottom:56px}
+.layout{padding-bottom:24px}
+.toast{bottom:52px}
+
+/* withdrawn */
+.pill.dark{background:#e6e8eb;color:#3a424a}
+
+/* tablet */
+@media (max-width:1100px){
+  .navbar{padding:0 16px}
+  .search{max-width:260px}
+  .container{padding:0 16px}
+  .layout{grid-template-columns:minmax(0,1fr)}
+  .side{position:static;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .title-row{flex-wrap:wrap;row-gap:10px}
+  .head-actions{margin-left:0;width:100%;justify-content:flex-end}
+  .page-head{position:static}
+  .beds{flex-direction:column}
+  .bed-note{flex-basis:auto}
+  .grid.three{grid-template-columns:1fr 1fr}
+  .hrow{grid-template-columns:150px 1fr auto}
+  .patient{flex-wrap:wrap}
+  .p-side{text-align:left;width:100%;padding-left:80px}
+  .next ol{grid-template-columns:1fr}
+  .proto{gap:12px;font-size:11.5px}
+  .proto .ph span{display:none}
+}
+
+/* ===== declutter pass ===== */
+:root{--border:#e6e9ec;--border-2:#f0f2f4}
+.card{border-color:#e9ecef;box-shadow:0 1px 2px rgba(16,24,32,.03)}
+.patient{padding:20px 24px 16px;gap:16px}
+.p-name{font-size:20px}
+.p-ids{margin-top:4px}
+.p-bed{margin-top:12px}
+.bedchip{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:6px;background:var(--control);font-size:12px;color:var(--text-2)}
+.bedchip b{color:var(--text);font-weight:600}
+.p-legal{margin-top:8px;font-size:12px;color:var(--muted)}
+.p-legal b{color:var(--text-2);font-weight:600}
+.p-legal .dot{color:#c9ced3;margin:0 8px}
+.samename{margin:0 24px 16px}
+.retro-banner{margin:0 24px 16px}
+.same-strip{padding:12px 24px;gap:8px;font-size:12px;color:var(--muted);flex-wrap:nowrap;align-items:flex-start}
+.same-strip b{color:var(--text-2);font-weight:600}
+.same-strip svg{flex:none;margin-top:2px}
+.section{padding:24px 24px}
+.sec-head{margin-bottom:16px}
+.sec-head .num{background:transparent;border:1px solid #d5dade;width:20px;height:20px}
+.grid{gap:16px 24px}
+.rofield{background:transparent;border:0;padding:0;min-height:24px}
+.order-note{margin-top:16px}
+.bedpanel{border:0;background:#f7f8f9;padding:14px 16px}
+.tile{border:0;background:#fff}
+.tile.free{border:1px solid #9fd5b6}
+.hand{border:0;background:#f7f8f9;border-radius:8px}
+.hrow{border-top:1px solid #eceff1;padding:10px 16px;grid-template-columns:200px 1fr}
+.check{border:0;background:#f7f8f9;margin-top:16px;padding:14px 16px}
+.check.ticked{background:#eef8f2;border:0}
+.radio{border:0;background:#f7f8f9;padding:12px 14px}
+.radio.on{background:#f1f3f5;box-shadow:inset 0 0 0 1px #c9ced3}
+.mini-check{background:#fff}
+.form-foot{background:#fff;padding:16px 24px}
+.activity{padding:20px 24px}
+.next li{border:0}
+.side{gap:16px}
+.side .card{padding:16px}
+.side h4{font-size:11.5px;color:var(--muted)}
+.attach{padding:3px 0}
+/* progress */
+.progress{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:12px;color:var(--muted);flex-wrap:wrap}
+.pg-bars{display:inline-flex;gap:4px}
+.pg-bars i{width:28px;height:4px;border-radius:2px;background:#dfe3e6}
+.pg-bars i.on{background:var(--green)}
+.pg-txt b{color:var(--text);font-weight:600}
+.pg-list{display:inline-flex;gap:14px}
+.pg-list .ok{color:var(--green)}
+@media (max-width:1100px){
+  .hrow{grid-template-columns:150px 1fr}
+  .p-side{padding-left:80px}
+  .pg-list{display:none}
+}
+.pg-list{display:none !important}
+.rofield{display:block;line-height:1.5}
+.nw{white-space:nowrap}
+.chips-sugg{gap:6px}
+.chips-sugg button{padding:0 9px}
+.rofield .sub{margin-left:6px}
+.search{white-space:nowrap;overflow:hidden}
+@media (max-width:1100px){ .search kbd{display:none} }
+</style>
+</head>
+<body>
+
+<div class="sr" aria-live="polite" id="live"></div>
+
+<div id="screenWrap">
+  <!-- navbar -->
+  <header class="navbar">
+    <div class="brand"><div class="brand-mark">a</div>Amaha IPD <small>Centre 2</small></div>
+    <div class="search" role="search">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      Search patients, beds or type a command
+      <kbd>Ctrl G</kbd>
+    </div>
+    <div class="nav-icons">
+      <span class="bell" aria-label="Notifications"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9a6 6 0 1112 0c0 5 2 6.5 2 6.5H4S6 14 6 9z"/><path d="M10 19a2 2 0 004 0"/></svg><span class="dot"></span></span>
+      <div class="me"><div class="avatar me-av">SR</div><div class="me-name"><b>Sr. Rekha</b><span>Night nurse, Centre 2</span></div></div>
+    </div>
+  </header>
+
+  <!-- page head -->
+  <div class="page-head">
+    <div class="container">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="#">Healthcare</a><span class="sep">/</span>
+        <a href="#">Inpatient Record</a><span class="sep">/</span>
+        <a href="#">IP-2026-0412</a><span class="sep">/</span>
+        <span style="color:var(--text)">New Transfer Request</span>
+      </nav>
+      <div class="title-row">
+        <h1>Transfer to Centre 1</h1>
+        <span id="statusPill" class="pill gray" role="status">Draft</span>
+        <div class="head-actions">
+          <span class="send-reason" id="headReason"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg><span class="txt"></span></span>
+          <button type="button" class="btn ghost" id="cancelBtn">Discard draft</button>
+          <button type="button" class="btn primary" id="sendBtn" disabled>Send to Centre 1 PICU</button>
+        </div>
+      </div>
+      <div class="progress" id="progress" aria-live="polite"></div>
+      <div class="stepper" id="stepper" aria-label="Transfer progress"></div>
+      <div class="withdraw" id="withdraw" role="group" aria-labelledby="wdLbl">
+        <div class="field"><label id="wdLbl" for="wdReason" class="req">Why are you withdrawing this request?</label>
+          <select class="control" id="wdReason"><option value="">Choose a reason</option><option>Dr. Meera cancelled the move</option><option>She settled; the doctor reviewed her</option><option>Sent for the wrong patient</option><option>Other (add a comment)</option></select></div>
+        <button type="button" class="btn ghost" id="wdBack">Keep the request</button>
+        <button type="button" class="btn danger" id="wdGo" disabled>Withdraw request</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="layout">
+      <main>
+        <!-- wrong patient stop -->
+        <div class="stopped" id="stopped" role="alert">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 8l8 8M16 8l-8 8"/></svg>
+          <div><b>Stopped: you said this is not the right patient. Nothing was sent.</b><br>Check the full name and UHID, or open the right patient's stay.</div>
+          <button type="button" class="btn" id="ackStop">I've checked again</button>
+        </div>
+
+        <!-- patient header -->
+        <section class="card" id="patientCard" aria-label="Patient">
+          <div class="patient">
+            <div class="photo" title="Photo on file" role="img" aria-label="Photo of Anita Rao">
+              <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="24" r="12" fill="#8fa3b8"/><path d="M8 64c2-14 12-21 24-21s22 7 24 21z" fill="#8fa3b8"/></svg>
+            </div>
+            <div class="p-main">
+              <div class="p-name">Anita Rao <span class="pill blue">Admitted · Centre 2</span></div>
+              <div class="p-ids"><abbr title="Unique hospital ID" style="text-decoration:none">UHID</abbr> <span style="color:var(--muted)">(hospital ID)</span> <b>AMH-102290</b><span class="dot">•</span>41 y, Female<span class="dot">•</span>Born 14 Mar 1985<span class="dot">•</span>Stay <b>IP-2026-0412</b></div>
+              <div class="p-bed"><span class="bedchip">Bed <b>C2-104</b> · Centre 2, Floor 1</span></div>
+              <div class="p-legal"><span class="nw">Supported admission (Mental Healthcare Act s.89), <b>day 9 of 30</b></span><span class="dot">•</span><span class="nw">Review Board notified 26 Nov</span><span class="dot">•</span><span class="nw">Next capacity review 8 Dec</span></div>
+            </div>
+            <div class="p-side">Psychiatrist in charge<b>Dr. Meera Raghavan</b></div>
+          </div>
+          <div class="samename" role="note">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v4M12 17h.01"/></svg>
+            <div><b>Another Anita on this floor:</b> Anita Desai, UHID AMH-101877, 63 y, bed C2-102. Check the full name and UHID.</div>
+          </div>
+          <div class="retro-banner" role="note">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <div><b>Recording a move that already happened.</b> Times will be marked as recorded afterwards. Enter the real departure time below.</div>
+          </div>
+          <div class="same-strip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true" style="color:var(--green)"><path d="M5 12l5 5 9-10"/></svg><span><b>Only her bed changes.</b> Same stay, same bill and advance, same legal admission (clock runs on), same medicine orders.</span></div>
+        </section>
+
+        <!-- what happens next (after send) -->
+        <section class="card next" id="nextCard" aria-live="polite">
+          <div class="next-head" id="nextTitle">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0b6cc4" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <span>Sent. What happens next</span>
+          </div>
+          <ol id="nextList"></ol>
+        </section>
+
+        <!-- form -->
+        <section class="card form" id="form" aria-label="Transfer request">
+          <!-- 1 order -->
+          <div class="section">
+            <div class="sec-head"><span class="num">1</span><h3>Doctor's order</h3><span class="hint">from the order in her chart</span></div>
+            <div class="grid three">
+              <div class="field"><span class="flabel">Ordered by</span><div class="rofield">Dr. Meera Raghavan<span class="sub">by phone, 23:30</span></div></div>
+              <div class="field"><span class="flabel">Going to</span><div class="rofield">Centre 1 · PICU <span class="sub">(psychiatric intensive care unit)</span></div></div>
+              <div class="field"><span class="flabel">Urgency</span><div class="rofield"><span class="badge-urgent">Urgent, tonight</span></div></div>
+            </div>
+            <div class="field" style="margin-top:14px"><span class="flabel">Reason for the move</span>
+              <div class="rofield">Assaulted staff at 23:05; not settled after lorazepam 2 mg at 23:10</div></div>
+            <div class="order-note"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>From Dr. Meera's order · to change any of this, call the doctor</div>
+          </div>
+
+          <!-- 2 destination -->
+          <div class="section">
+            <div class="sec-head"><span class="num">2</span><h3>Bed at Centre 1</h3><span class="hint">live from the Centre 1 bed list</span></div>
+            <div class="beds">
+              <div class="bedpanel">
+                <div class="bedpanel-head"><b>Centre 1 PICU</b><span id="freeCount" class="pill green-pill" style="height:20px">1 of 4 free</span><span class="upd">Updated 23:40</span></div>
+                <div class="tiles">
+                  <div class="tile"><b>PICU-1</b>Occupied</div>
+                  <div class="tile"><b>PICU-2</b>Occupied</div>
+                  <div class="tile free" id="tile3"><b>PICU-3</b><span id="tile3txt">Free</span></div>
+                  <div class="tile"><b>PICU-4</b>Occupied</div>
+                </div>
+              </div>
+              <div class="bed-note okay" id="bedNote"></div>
+            </div>
+          </div>
+
+          <!-- 3 C2 bed -->
+          <div class="section bedq">
+            <div class="sec-head"><span class="num">3</span><h3>Her bed here, C2-104</h3></div>
+            <div class="field"><span class="flabel" id="holdQ">Does Dr. Meera expect her back at Centre 2 within 72 hours?</span>
+              <div class="seg" id="holdSeg" role="radiogroup" aria-labelledby="holdQ">
+                <button type="button" role="radio" data-v="yes">Yes</button><button type="button" role="radio" data-v="no">No</button><button type="button" role="radio" data-v="unsure">Not sure</button>
+              </div>
+              <div class="bed-out" id="bedOut"></div>
+            </div>
+          </div>
+
+          <!-- 4 handover -->
+          <div class="section">
+            <div class="sec-head"><span class="num">4</span><h3>Handover for the PICU nurse</h3><span class="hint">all filled from her chart · the PICU sees this before she arrives</span></div>
+            <div class="hand">
+              <div class="hrow"><span class="k">Risk</span><span class="v"><span class="risk">High</span> <span class="sub">· assaulted staff at 23:05</span></span></div>
+              <div class="hrow"><span class="k">Observation</span><span class="v">One-to-one <span class="sub">since 23:05</span></span></div>
+              <div class="hrow"><span class="k">Last as-needed dose</span><span class="v">Lorazepam 2 mg <span class="sub">at 23:10, by mouth</span></span></div>
+              <div class="hrow"><span class="k">Restraint, last 24 hours</span><span class="v">None</span></div>
+              <div class="hrow"><span class="k">Drug reactions and allergies</span><span class="v"><span class="nk">None known</span> <span class="sub">· no reactions recorded on her file</span></span></div>
+              <div class="hrow"><span class="k">Medicines due, next 12 hours</span><span class="v">Lithium 400 mg <span class="sub">at 08:00 · her orders travel with her; the Centre 1 psychiatrist confirms them</span></span></div>
+              <div class="hrow"><span class="k">Nominated representative</span><span class="v">Suresh Rao, husband <span class="sub">· confirmed this admission · 98450 31207</span></span></div>
+            </div>
+            <div class="field" style="margin-top:14px"><label for="note">Note for the PICU nurse (optional)</label>
+              <textarea class="control" id="note" placeholder="Anything the chart does not show, e.g. triggers, what has calmed her before"></textarea></div>
+            <label class="check" id="handCheck"><input type="checkbox" id="handBox" aria-describedby="handHelp">
+              <span><b>I've checked this handover against Anita Rao, UHID AMH-102290.</b><span class="help" id="handHelp" style="display:block">Required to send. You will confirm her photo and name once more before it goes.</span></span></label>
+          </div>
+
+          <!-- 5 legal -->
+          <div class="section">
+            <div class="sec-head"><span class="num">5</span><h3>Tell her and her representative about the move</h3><span class="hint">legal notice of transfer, Mental Healthcare Act s.93</span></div>
+            <div class="radios" id="legal" role="radiogroup" aria-label="Legal notice">
+              <label class="radio on" data-v="now"><input type="radio" name="legal" value="now" checked>
+                <span style="flex:1"><b>Record it now</b><span class="help" style="display:block">Tick who you have told, and why she is moving.</span>
+                  <span class="legal-now" id="legalNow">
+                    <label class="mini-check"><input type="checkbox" id="toldA"> Told Anita</label>
+                    <label class="mini-check"><input type="checkbox" id="toldS"> Told Suresh Rao (phone)</label>
+                    <label class="tl-lbl" for="toldAt">at</label><input class="control" id="toldAt" placeholder="--:--" disabled>
+                  </span>
+                  <span class="legal-state" id="legalState" style="display:block"></span>
+                </span></label>
+              <label class="radio" data-v="later"><input type="radio" name="legal" value="later">
+                <span><b>Complete later</b><span class="help" style="display:block">Goes to the care coordinator's list for 09:00. This never stops the move.</span></span></label>
+            </div>
+          </div>
+
+          <!-- 6 escort -->
+          <div class="section">
+            <div class="sec-head"><span class="num">6</span><h3>Escort and departure</h3><span class="hint">escort required for high-risk moves</span></div>
+            <div class="grid three">
+              <div class="field" id="escortField"><label for="escort" class="req">Escort</label><input class="control" id="escort" placeholder="Who goes with her?" aria-describedby="escortErr">
+                <div class="chips-sugg" id="escortSugg" aria-label="Suggestions"><button type="button" data-v="Staff nurse + attendant">Nurse + attendant</button><button type="button" data-v="Staff nurse + security guard">Nurse + security guard</button></div>
+                <div class="field-err" id="escortErr">Needed: her risk is High.</div></div>
+              <div class="field"><label for="vehicle">Vehicle</label><select class="control" id="vehicle"><option>Hospital ambulance</option><option>Hired ambulance</option><option>Hospital car</option></select></div>
+              <div class="field plan-only"><label for="dep">Planned departure</label><input class="control" id="dep" value="23:55"></div>
+              <div class="field retro-only" id="depField"><label for="depActual" class="req">Actual departure</label><input class="control" id="depActual" placeholder="e.g. 23:52" aria-describedby="depErr"><div class="field-err" id="depErr">Needed: the real time she left.</div></div>
+            </div>
+            <div class="help" style="margin-top:12px" id="retroLinkWrap"><button type="button" class="linkbtn" id="retroLink">Patient has already left? Record it afterwards</button></div>
+          </div>
+
+          <div class="form-foot">
+            <span id="footMeta" style="color:var(--muted);font-size:12px">Created by Sr. Rekha at 23:36 · not sent yet</span>
+            <span class="lock-note"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>Locked after sending</span>
+            <span class="send-reason" id="footReason"><span class="txt"></span></span>
+            <button type="button" class="btn primary" id="sendBtn2" disabled>Send to Centre 1 PICU</button>
+          </div>
+        </section>
+
+        <!-- activity -->
+        <section class="card activity" aria-label="Activity">
+          <h3>Activity</h3>
+          <div class="comment-box"><div class="avatar me-av">SR</div><label class="sr" for="cmt">Comment</label><input class="control" id="cmt" placeholder="Add a comment for the PICU team"></div>
+          <ul class="tl" id="mainTl">
+            <li><b>Sr. Rekha</b> created this transfer request<span class="t">23:36</span></li>
+            <li><b>Dr. Meera Raghavan</b> ordered a move to the Centre 1 PICU, by phone<span class="t">23:30</span></li>
+            <li><b>Sr. Rekha</b> recorded lorazepam 2 mg, as needed<span class="t">23:10</span></li>
+          </ul>
+        </section>
+      </main>
+
+      <!-- sidebar -->
+      <aside class="side" aria-label="Details">
+        <div class="card">
+          <h4>Assigned to</h4>
+          <div class="who"><div class="avatar me-av">SR</div><div>Sr. Rekha<small>Night nurse, Centre 2</small></div></div>
+          <div class="who"><div class="avatar" style="background:#e5f5ec;color:#1f7a4c">PN</div><div>PICU nurse-in-charge<small>Centre 1 · accepts the move</small></div></div>
+        </div>
+        <div class="card">
+          <h4>Details</h4>
+          <div class="row"><span>Request</span><b>TR-2026-0031</b></div>
+          <div class="row"><span>From</span><b>Centre 2 · C2-104</b></div>
+          <div class="row"><span>To</span><b id="sideTo">Centre 1 · PICU</b></div>
+          <div class="row"><span>Mode</span><b id="sideMode">Before the move</b></div>
+        <h4 style="margin-top:14px">Attachments</h4>
+          <div class="attach"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12l-8.5 8.5a5 5 0 01-7-7L14 5a3.5 3.5 0 015 5l-8.5 8.5a2 2 0 01-3-3L15 8"/></svg>Risk assessment, 23:15.pdf</div>
+          <div class="attach"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12l-8.5 8.5a5 5 0 01-7-7L14 5a3.5 3.5 0 015 5l-8.5 8.5a2 2 0 01-3-3L15 8"/></svg>Nomination of representative.pdf</div>
+        </div>
+        <div class="card">
+          <h4>Timeline</h4>
+          <ul class="tl" id="sideTl">
+            <li>Request created<span class="t">23:36</span></li>
+            <li>Order by Dr. Meera<span class="t">23:30</span></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<!-- confirm modal -->
+<div class="scrim" id="scrim">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle" aria-describedby="mQ">
+    <div class="modal-head"><h2 id="mTitle">Is this the right patient?</h2><button type="button" class="x" id="mClose" aria-label="Close without sending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="modal-body">
+      <div class="confirm-card">
+        <div class="photo" role="img" aria-label="Photo of Anita Rao"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="24" r="12" fill="#8fa3b8"/><path d="M8 64c2-14 12-21 24-21s22 7 24 21z" fill="#8fa3b8"/></svg></div>
+        <div>
+          <div class="cname">Anita Rao</div>
+          <div class="uhid-big"><span>UHID</span>AMH-102290</div>
+          <div class="cgrid"><span>Born</span><b>14 Mar 1985 · 41 y</b><span>Now in</span><b>Centre 2 · C2-104</b></div>
+        </div>
+      </div>
+      <div class="samename"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v4M12 17h.01"/></svg><div><b>Not Anita Desai</b> (AMH-101877, 63 y, C2-102) on the same floor.</div></div>
+      <div class="modal-retro">This records a move that has already happened. The times you entered are saved as recorded afterwards.</div>
+      <p class="modal-q" id="mQ"></p>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn danger-ghost big" id="wrongBtn">Wrong patient</button>
+      <button type="button" class="btn primary big" id="yesBtn"><span class="fill"></span><span class="lbl" style="position:relative">Yes, this is Anita Rao</span></button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><div id="toastTxt"></div></div>
+
+<!-- prototype controls -->
+<div class="proto" id="proto" role="region" aria-label="Prototype controls, not part of the product">
+  <div class="ph">Prototype controls <span>not part of the product</span></div>
+  <label><span class="sw"><input type="checkbox" id="tFull"><i></i></span>Centre 1 PICU is full</label>
+  <label><span class="sw"><input type="checkbox" id="tRetro"><i></i></span>Patient has already left</label>
+  <button type="button" id="resetBtn">Reset the screen</button>
+</div>
+
+<!-- intro -->
+<div class="intro" id="intro" role="dialog" aria-modal="true" aria-labelledby="introTitle">
+  <div class="intro-card">
+    <div class="intro-eyebrow">Part D · Clickable prototype</div>
+    <h2 id="introTitle">Starting a move from Centre 2 to the Centre 1 PICU</h2>
+    <p>It is 23:36 at Centre 2. Dr. Meera has just ordered, by phone, that Anita Rao move to the psychiatric intensive care unit (PICU), which only Centre 1 has. Sr. Rekha, the night nurse, uses this screen to start the move: it pulls the handover from Anita's chart and shows whether a PICU bed is free.</p>
+    <p>It will not send until she has checked the handover, named an escort and confirmed the patient's photo and ID.</p>
+    <div class="intro-facts">
+      <div><b>Who</b>Centre 2 night nurse</div>
+      <div><b>When</b>A doctor has ordered a move</div>
+      <div><b>What it never does</b>Discharge her or block the ambulance</div>
+    </div>
+    <div class="intro-foot"><button type="button" class="btn primary big" id="open">Open the screen</button><small>Patient, staff and IDs are invented.</small></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var S;
+  function fresh(){ return {checked:false,full:false,retro:false,sent:false,stopped:false,withdrawn:false,bed:'unsure',legal:'now',toldA:false,toldS:false,escort:'',dep:'',touched:false}; }
+  S=fresh();
+
+  function say(t){ $('live').textContent=''; setTimeout(function(){ $('live').textContent=t; },30); }
+
+  function missing(){
+    var m=[];
+    if(!S.checked) m.push('handover check');
+    if(!S.escort.trim()) m.push('escort');
+    if(S.retro && !S.dep.trim()) m.push('departure time');
+    return m;
+  }
+
+  function sendLabel(){ return S.retro ? 'Record the move' : (S.full ? 'Send and wait for a bed' : 'Send to Centre 1 PICU'); }
+
+  function renderSend(){
+    var m=missing(), can = !m.length && !S.sent && !S.stopped && !S.withdrawn;
+    ['sendBtn','sendBtn2'].forEach(function(id){ var b=$(id); b.disabled=!can; b.textContent=sendLabel(); b.style.display=(S.sent||S.withdrawn)?'none':'inline-flex'; });
+    var txt='', ready=false;
+    if(S.sent||S.withdrawn) txt='';
+    else if(S.stopped) txt='Stopped: check the patient first';
+    else if(m.length===1) txt='1 thing left: '+m[0];
+    else if(m.length>1) txt=m.length+' things left: '+m.join(', ');
+    else { txt='Ready to send'; ready=true; }
+    [$('headReason'),$('footReason')].forEach(function(el){ el.style.display=txt?'flex':'none'; el.classList.toggle('ready',ready); el.querySelector('.txt').textContent=txt; });
+    $('escortField').classList.toggle('need', S.touched && !S.escort.trim() && !S.sent);
+    $('depField').classList.toggle('need', S.touched && S.retro && !S.dep.trim() && !S.sent);
+    $('footMeta').textContent = S.withdrawn ? 'Created by Sr. Rekha at 23:36 · withdrawn 23:44' : S.sent ? 'Created by Sr. Rekha at 23:36 · '+(S.retro?'recorded':'sent')+' 23:41' : 'Created by Sr. Rekha at 23:36 · not sent yet';
+    $('cancelBtn').textContent = S.sent ? 'Withdraw request' : 'Discard draft';
+    $('cancelBtn').style.display = S.withdrawn ? 'none' : 'inline-flex';
+    var req=[['Bed decision',!!S.bed],['Handover checked',S.checked],['Escort named',!!S.escort.trim()]];
+    if(S.retro) req.push(['Departure time',!!S.dep.trim()]);
+    var done=req.filter(function(r){return r[1]}).length, p=$('progress');
+    if(S.sent||S.withdrawn){ p.style.display='none'; }
+    else { p.style.display='flex';
+      p.innerHTML='<span class="pg-bars">'+req.map(function(r){return '<i class="'+(r[1]?'on':'')+'" title="'+r[0]+'"></i>'}).join('')+'</span><span class="pg-txt"><b>'+done+' of '+req.length+'</b> done before sending</span><span class="pg-list">'+req.map(function(r){return '<span class="'+(r[1]?'ok':'')+'">'+(r[1]?'\u2713 ':'')+r[0]+'</span>'}).join('')+'</span>'; }
+  }
+
+  function renderBeds(){
+    var t=$('tile3'), n=$('bedNote'), fc=$('freeCount');
+    if(S.full){
+      t.classList.remove('free'); $('tile3txt').textContent='Occupied';
+      fc.textContent='0 of 4 free'; fc.className='pill orange solid';
+      n.className='bed-note full';
+      n.innerHTML='<b>No PICU bed is free right now</b>You can still send. The request waits as <i>Awaiting bed</i>:<ul><li>Anita stays in C2-104 on one-to-one</li><li>The on-call psychiatrist is alerted</li><li>A stable PICU patient may step down to free a bed</li><li>Another hospital only as a last resort</li></ul>';
+    }else{
+      t.classList.add('free'); $('tile3txt').textContent='Free';
+      fc.textContent='1 of 4 free'; fc.className='pill blue';
+      n.className='bed-note okay';
+      n.innerHTML = S.retro ? '<b>PICU-3 is free</b>Recording asks the PICU nurse-in-charge to confirm Anita is in PICU-3.' : '<b>PICU-3 is free</b>Sending asks the PICU nurse-in-charge to accept. Her acceptance reserves PICU-3 for Anita.';
+    }
+    $('mQ').innerHTML = S.retro ? 'Look at the photo, then check the full name and UHID. The PICU confirms her arrival.'
+      : S.full ? 'Look at her, then check the full name and UHID. Sending alerts the on-call psychiatrist and puts Anita first for the next PICU bed.'
+      : 'Look at her, then check the full name and UHID. Sending asks the Centre 1 PICU nurse-in-charge to reserve <b>PICU-3</b>.';
+  }
+
+  var BED={yes:['hold','Hold C2-104','It shows as held, never free, while she is away.'],
+           no:['rel','Release C2-104 after she arrives','Freed only when the PICU confirms her arrival.'],
+           unsure:['hold','Hold for now','Operations decides by 09:00. The bed stays hers until then.']};
+  function renderBed(){
+    [].forEach.call($('holdSeg').querySelectorAll('button'),function(b){ var on=b.dataset.v===S.bed; b.classList.toggle('on',on); b.setAttribute('aria-checked',on); });
+    var o=BED[S.bed]; $('bedOut').innerHTML='<span class="k '+o[0]+'">'+o[1]+'</span>'+o[2];
+  }
+
+  function renderLegal(){
+    [].forEach.call(document.querySelectorAll('#legal > .radio'),function(r){ var on=r.dataset.v===S.legal; r.classList.toggle('on',on); r.querySelector('input[type=radio]').checked=on; });
+    $('legalNow').style.display = S.legal==='now' ? 'flex':'none';
+    $('toldA').checked=S.toldA; $('toldS').checked=S.toldS;
+    var any=S.toldA||S.toldS; $('toldAt').disabled=!any; if(!any) $('toldAt').value='';
+    var st=$('legalState');
+    st.style.display = S.legal==='now' ? 'block':'none';
+    if(!any){ st.className='legal-state warn'; st.textContent='Nobody ticked yet. If you send now, it goes to the coordinator’s 09:00 list.'; }
+    else if(!S.toldS){ st.className='legal-state'; st.textContent='Suresh Rao not told yet: the coordinator calls him at 09:00.'; }
+    else if(!S.toldA){ st.className='legal-state'; st.textContent='Anita not told yet: the PICU nurse tells her on arrival.'; }
+    else { st.className='legal-state'; st.textContent='Notice recorded for both.'; }
+  }
+
+  function renderRetro(){
+    document.body.classList.toggle('retro-mode',S.retro);
+    $('sideMode').textContent = S.retro ? 'Recorded afterwards' : 'Before the move';
+    $('retroLink').textContent = S.retro ? 'Back to planning the move' : 'Patient has already left? Record it afterwards';
+    $('tRetro').checked=S.retro; $('tFull').checked=S.full;
+  }
+
+  function stepsFor(){
+    var bedEnd = S.bed==='no' ? 'C2-104 freed' : 'C2-104 held';
+    if(S.retro) return [['Recorded',1],['Arrived · photo check',0],[bedEnd,0]];
+    if(S.full) return [['Sent',1],['Waiting for a bed',0],['PICU accepts',0],['In transit',0],['Arrived · photo check',0],[bedEnd,0]];
+    return [['Sent',1],['PICU accepts',0],['In transit',0],['Arrived · photo check',0],[bedEnd,0]];
+  }
+  function renderStepper(){
+    var el=$('stepper');
+    if(!S.sent||S.withdrawn){ el.classList.remove('show'); el.innerHTML=''; return; }
+    var st=stepsFor(), h='', nowSet=false;
+    st.forEach(function(s,i){
+      var cls = s[1] ? 'done' : (!nowSet ? (nowSet=true,'now') : '');
+      if(i) h+='<span class="step-line'+(s[1]||cls==='now'?' done':'')+'"></span>';
+      h+='<span class="step '+cls+'"'+(cls==='now'?' aria-current="step"':'')+'><span class="d"><span>'+(s[1]?'✓':(i+1))+'</span></span>'+s[0]+'</span>';
+    });
+    h+='<span class="when">Updated 23:41</span>';
+    el.innerHTML=h; el.classList.add('show');
+  }
+
+  function renderNext(){
+    var c=$('nextCard'), l=$('nextList'), title=$('nextTitle').querySelector('span');
+    if(!S.sent||S.withdrawn){c.classList.remove('show');return;}
+    c.classList.add('show');
+    var bedTxt = S.bed==='no' ? 'then <span class="nw">C2-104</span> is released.' : S.bed==='yes' ? '<span class="nw">C2-104</span> stays held for her return.' : '<span class="nw">C2-104</span> stays held; Operations decides by 09:00.';
+    if(S.retro){
+      title.textContent='Recorded. Centre 1 confirms the arrival';
+      l.innerHTML='<li class="done"><b><span class="n">1</span>Departure recorded</b>Saved as recorded afterwards; nothing on her stay was reset.</li>'+
+        '<li><b><span class="n">2</span>PICU checks her on arrival</b>Photo, full name and UHID; '+bedTxt+'</li>'+
+        '<li><b><span class="n">3</span>Missing steps go to their owners</b>Anything not done goes to the care coordinator for 09:00.</li>';
+    }else if(S.full){
+      title.textContent='Sent. Waiting for a PICU bed';
+      l.innerHTML='<li class="done"><b><span class="n">1</span>On-call psychiatrist alerted</b>23:41. Anita is first for the next PICU bed.</li>'+
+        '<li><b><span class="n">2</span>Keep her on one-to-one here</b>She stays in C2-104. Her stay, bill and legal admission do not change.</li>'+
+        '<li><b><span class="n">3</span>When a bed frees, the PICU accepts</b>A stable PICU patient may step down to Centre 2. Another hospital only as a last resort.</li>';
+    }else{
+      title.textContent='Sent. What happens next';
+      l.innerHTML='<li><b><span class="n">1</span>PICU nurse accepts</b>Her acceptance reserves PICU-3. You get a notification.</li>'+
+        '<li><b><span class="n">2</span>Anita travels</b>Record the departure time when she leaves. Forms can wait.</li>'+
+        '<li><b><span class="n">3</span>Arrival check</b>The PICU checks her photo and UHID; '+bedTxt+'</li>';
+    }
+  }
+
+  function render(){ renderBeds(); renderBed(); renderLegal(); renderRetro(); renderSend(); renderStepper(); renderNext();
+    $('form').classList.toggle('locked', S.sent||S.withdrawn);
+    [].forEach.call($('form').querySelectorAll('input,select,textarea,#holdSeg button,#escortSugg button,#retroLink'),function(x){ if(x.id==='toldAt') return; x.disabled = S.sent||S.withdrawn; });
+    if(!(S.sent||S.withdrawn)) $('toldAt').disabled = !(S.toldA||S.toldS);
+    else $('toldAt').disabled=true;
+    $('stopped').classList.toggle('show',S.stopped);
+  }
+
+  // bed question
+  $('holdSeg').addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b||S.sent)return; S.bed=b.dataset.v; render(); });
+  // handover
+  $('handBox').addEventListener('change',function(){ S.checked=this.checked; $('handCheck').classList.toggle('ticked',this.checked); render(); });
+  // legal
+  [].forEach.call(document.querySelectorAll('#legal > .radio'),function(r){
+    r.querySelector('input[type=radio]').addEventListener('change',function(){ if(S.sent)return; S.legal=r.dataset.v; render(); });
+  });
+  function told(){ var any=S.toldA||S.toldS; if(any && !$('toldAt').value) $('toldAt').value='23:38'; }
+  $('toldA').addEventListener('change',function(){ S.toldA=this.checked; told(); render(); });
+  $('toldS').addEventListener('change',function(){ S.toldS=this.checked; told(); render(); });
+  // escort
+  $('escort').addEventListener('input',function(){ S.escort=this.value; markChips(); renderSend(); });
+  $('escort').addEventListener('blur',function(){ S.touched=true; renderSend(); });
+  function markChips(){ [].forEach.call($('escortSugg').querySelectorAll('button'),function(b){ b.classList.toggle('on',b.dataset.v===S.escort); }); }
+  $('escortSugg').addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b||S.sent)return; S.escort=b.dataset.v; $('escort').value=S.escort; markChips(); render(); });
+  $('depActual').addEventListener('input',function(){ S.dep=this.value; renderSend(); });
+  $('depActual').addEventListener('blur',function(){ S.touched=true; renderSend(); });
+  // modes
+  $('retroLink').addEventListener('click',function(){ if(S.sent)return; S.retro=!S.retro; render(); });
+  $('tRetro').addEventListener('change',function(){ if(S.sent||S.withdrawn){this.checked=S.retro;return;} S.retro=this.checked; render(); });
+  $('tFull').addEventListener('change',function(){ if(S.sent||S.withdrawn){this.checked=S.full;return;} S.full=this.checked; render(); });
+
+  // modal
+  var timer, lastFocus;
+  function openModal(){
+    if(missing().length){ S.touched=true; renderSend(); return; }
+    lastFocus=document.activeElement;
+    $('scrim').classList.add('show');
+    var y=$('yesBtn'); y.disabled=true; y.classList.remove('counting'); void y.offsetWidth; y.classList.add('counting');
+    clearTimeout(timer); timer=setTimeout(function(){ y.disabled=false; y.classList.remove('counting'); },1500);
+    $('wrongBtn').focus();
+  }
+  function closeModal(){ $('scrim').classList.remove('show'); clearTimeout(timer); if(lastFocus) lastFocus.focus(); }
+  $('sendBtn').addEventListener('click',openModal);
+  $('sendBtn2').addEventListener('click',openModal);
+  $('mClose').addEventListener('click',closeModal);
+  $('scrim').addEventListener('click',function(e){ if(e.target===this) closeModal(); });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){ if($('scrim').classList.contains('show')) closeModal(); else if($('withdraw').classList.contains('show')) hideWithdraw(); }
+    if(e.key==='Tab' && $('scrim').classList.contains('show')){
+      var f=[].filter.call($('scrim').querySelectorAll('button'),function(b){return !b.disabled;}); if(!f.length) return;
+      var i=f.indexOf(document.activeElement);
+      if(e.shiftKey && (i<=0)){ e.preventDefault(); f[f.length-1].focus(); }
+      else if(!e.shiftKey && i===f.length-1){ e.preventDefault(); f[0].focus(); }
+    }
+  });
+
+  function addTl(main, side){
+    var li=document.createElement('li'); li.className='new'; li.innerHTML=side+'<span class="t">'+arguments[2]+'</span>'; $('sideTl').insertBefore(li,$('sideTl').firstChild);
+    var li2=document.createElement('li'); li2.className='new'; li2.innerHTML=main+'<span class="t">'+arguments[2]+'</span>'; $('mainTl').insertBefore(li2,$('mainTl').firstChild);
+  }
+
+  $('wrongBtn').addEventListener('click',function(){
+    closeModal(); S.stopped=true;
+    addTl('<b>Sr. Rekha</b> stopped sending: marked as not the right patient · nothing sent','Send stopped: wrong patient','23:40');
+    render(); window.scrollTo({top:0,behavior:'instant'}); $('ackStop').focus();
+    say('Stopped. Nothing was sent.');
+  });
+  $('ackStop').addEventListener('click',function(){ S.stopped=false; render(); $('sendBtn').focus(); });
+
+  function toast(html){ $('toastTxt').innerHTML=html; $('toast').classList.add('show'); clearTimeout(toast.t); toast.t=setTimeout(function(){ $('toast').classList.remove('show'); },5000); }
+
+  $('yesBtn').addEventListener('click',function(){
+    if(this.disabled) return;
+    $('scrim').classList.remove('show'); S.sent=true;
+    var pill=$('statusPill');
+    if(S.retro){ pill.className='pill blue'; pill.textContent='Recorded · awaiting arrival check'; }
+    else if(S.full){ pill.className='pill orange'; pill.textContent='Awaiting bed'; }
+    else { pill.className='pill orange'; pill.textContent='Awaiting PICU acceptance'; }
+    var entry = S.retro ? 'Move recorded after departure ('+S.dep+')' : (S.full ? 'Queued for a PICU bed; on-call psychiatrist alerted' : 'Sent to Centre 1 PICU nurse-in-charge');
+    addTl('<b>Sr. Rekha</b> '+entry.charAt(0).toLowerCase()+entry.slice(1)+' · patient confirmed with photo and UHID', entry, '23:41');
+    if(S.legal==='later' || !(S.toldA&&S.toldS)) addTl('Legal notice added to the care coordinator’s 09:00 list','Notice to coordinator, 09:00','23:41');
+    render();
+    toast(S.full ? 'Queued for the next PICU bed<small>On-call psychiatrist alerted · Anita stays on one-to-one</small>'
+      : S.retro ? 'Move recorded<small>Centre 1 PICU will confirm her arrival</small>'
+      : 'Sent to Centre 1 PICU<small>The nurse-in-charge will accept and reserve PICU-3</small>');
+    say(pill.textContent);
+    window.scrollTo({top:0,behavior:'instant'});
+    $('cancelBtn').focus();
+  });
+
+  // withdraw / discard
+  function hideWithdraw(){ $('withdraw').classList.remove('show'); $('wdReason').value=''; $('wdGo').disabled=true; $('cancelBtn').focus(); }
+  $('cancelBtn').addEventListener('click',function(){
+    if(!S.sent){ toast('Draft discarded<small>Nothing on her stay changed</small>'); return; }
+    $('withdraw').classList.add('show'); $('wdReason').focus();
+  });
+  $('wdReason').addEventListener('change',function(){ $('wdGo').disabled=!this.value; });
+  $('wdBack').addEventListener('click',hideWithdraw);
+  $('wdGo').addEventListener('click',function(){
+    var r=$('wdReason').value; S.withdrawn=true; $('withdraw').classList.remove('show');
+    var pill=$('statusPill'); pill.className='pill dark'; pill.textContent='Withdrawn';
+    addTl('<b>Sr. Rekha</b> withdrew the request · '+r.toLowerCase(),'Withdrawn: '+r,'23:44');
+    render(); toast('Request withdrawn<small>The PICU was told. Her stay, bill and bed did not change.</small>'); say('Request withdrawn');
+  });
+
+  function reset(){
+    S=fresh();
+    $('handBox').checked=false; $('handCheck').classList.remove('ticked');
+    $('escort').value=''; $('depActual').value=''; $('toldAt').value=''; $('note').value='';
+    $('withdraw').classList.remove('show'); $('wdReason').value='';
+    var pill=$('statusPill'); pill.className='pill gray'; pill.textContent='Draft';
+    [].forEach.call(document.querySelectorAll('.tl li.new'),function(x){x.remove()});
+    $('toast').classList.remove('show'); markChips();
+    render(); window.scrollTo({top:0,behavior:'instant'});
+  }
+  $('resetBtn').addEventListener('click',reset);
+
+  $('open').addEventListener('click',function(){ $('intro').classList.add('hide'); $('open').blur(); });
+  $('open').focus();
+
+  render();
+})();
+</script>
+</body>
+</html>
